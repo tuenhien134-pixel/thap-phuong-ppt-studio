@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="Thập Phương Swarm chạy AI cục bộ trên trình duyệt.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+  <title>Thập Phương Swarm</title>
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <div class="brand">
+        <div class="logo">十</div>
+        <div><h1>THẬP PHƯƠNG</h1><p>SWARM MOBILE · LOCAL AI</p></div>
+      </div>
+      <span class="pill" id="runtimePill">Chưa khởi động</span>
+    </header>
+
+    <section class="panel status">
+      <div class="section-head"><h2>Trạng thái hệ thống</h2><span id="gpuState" class="muted">Đang kiểm tra thiết bị…</span></div>
+      <div class="meter"><div id="progressBar"></div></div>
+      <p id="statusText" class="status-text">Ứng dụng đã sẵn sàng. Nhấn “Khởi động AI” để tải mô hình lần đầu.</p>
+      <div class="actions">
+        <button id="startBtn" class="primary">Khởi động AI</button>
+        <button id="stopBtn" class="secondary" disabled>Dừng AI</button>
+      </div>
+      <p class="hint">Lần đầu cần internet để tải thư viện và mô hình. Sau khi tải thành công, suy luận được thực hiện trên thiết bị.</p>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><h2>Điều phối nhiệm vụ</h2><span class="muted">4 tác nhân</span></div>
+      <div class="agents">
+        <div class="agent"><b>01 · Researcher</b><small>Phân tích yêu cầu, xác định dữ kiện</small></div>
+        <div class="agent"><b>02 · Planner</b><small>Lập kế hoạch và chia bước</small></div>
+        <div class="agent"><b>03 · Creator</b><small>Tạo nội dung hoặc giải pháp</small></div>
+        <div class="agent"><b>04 · Reviewer</b><small>Kiểm tra lỗi và hoàn thiện</small></div>
+      </div>
+      <label for="taskInput">Nhiệm vụ muốn giao</label>
+      <textarea id="taskInput" rows="4" placeholder="Ví dụ: Lên ý tưởng một game giải đố 2D có cốt truyện bí ẩn..."></textarea>
+      <div class="actions">
+        <button id="runBtn" class="primary" disabled>Chạy Swarm</button>
+        <button id="clearBtn" class="secondary">Xóa nội dung</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><h2>Bảng kết quả</h2><button id="exportBtn" class="text-btn">Xuất TXT</button></div>
+      <div id="results" class="results"><p class="muted empty">Kết quả của các tác nhân sẽ xuất hiện tại đây.</p></div>
+    </section>
+
+    <footer>
+      <p>THẬP PHƯƠNG SWARM 0.2 · Chạy cục bộ qua WebGPU</p>
+      <p>Không phải ứng dụng Android gốc. Khả năng chạy phụ thuộc GPU, trình duyệt và bộ nhớ.</p>
+    </footer>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
